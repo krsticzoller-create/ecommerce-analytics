@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "a8748a23699cf43df632",
+  "position": {
+    "x": 25,
+    "y": 188,
+    "z": 500,
+    "width": 1230,
+    "height": 116,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "首购队列"
+                    }
+                  },
+                  "Property": "首购用户"
+                }
+              },
+              "queryRef": "首购队列.首购用户",
+              "nativeQueryRef": "首购用户"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "首购队列"
+                    }
+                  },
+                  "Property": "符合观察条件"
+                }
+              },
+              "queryRef": "首购队列.符合观察条件",
+              "nativeQueryRef": "符合观察条件"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "首购队列"
+                    }
+                  },
+                  "Property": "30 天内复购人数"
+                }
+              },
+              "queryRef": "首购队列.30 天内复购人数",
+              "nativeQueryRef": "30 天内复购人数"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "首购队列"
+                    }
+                  },
+                  "Property": "30 天复购率"
+                }
+              },
+              "queryRef": "首购队列.30 天复购率",
+              "nativeQueryRef": "30 天复购率"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

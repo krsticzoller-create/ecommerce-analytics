@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "7cb8905c7640782f6fab",
+  "position": {
+    "x": 25,
+    "y": 14,
+    "z": 100,
+    "width": 1175,
+    "height": 42,
+    "tabOrder": 100
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "销售概览",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "29px",
+                      "color": "#122844"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

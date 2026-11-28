@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "5253e0358777e39c458b",
+  "position": {
+    "x": 25,
+    "y": 188,
+    "z": 600,
+    "width": 1230,
+    "height": 116,
+    "tabOrder": 600
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "净销售额"
+                }
+              },
+              "queryRef": "销售明细.净销售额",
+              "nativeQueryRef": "净销售额"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "有效订单量"
+                }
+              },
+              "queryRef": "销售明细.有效订单量",
+              "nativeQueryRef": "有效订单量"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售明细"
+                    }
+                  },
+                  "Property": "客单价"
+                }
+              },
+              "queryRef": "销售明细.客单价",
+              "nativeQueryRef": "客单价"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

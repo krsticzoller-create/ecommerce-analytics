@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "72b535c48096b3c3b52f",
+  "position": {
+    "x": 25,
+    "y": 98,
+    "z": 300,
+    "width": 215,
+    "height": 76,
+    "tabOrder": 300
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "首购队列"
+                    }
+                  },
+                  "Property": "首购月份"
+                }
+              },
+              "queryRef": "首购队列.首购月份",
+              "nativeQueryRef": "首购月份"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'首购月份'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

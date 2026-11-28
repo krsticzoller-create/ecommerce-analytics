@@ -1,0 +1,13 @@
+{
+  "source_customers": 1161,
+  "source_orders": 1878,
+  "source_line_rows": 2861,
+  "distinct_lines": 2794,
+  "cancelled_orders": 74,
+  "fully_refunded_orders": 68,
+  "sales_orders": 1582,
+  "sales_net": 244315.75,
+  "cohort_customers": 1070,
+  "eligible_customers": 949,
+  "repurchased_customers": 321
+}

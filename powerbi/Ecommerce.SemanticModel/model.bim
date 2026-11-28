@@ -1,0 +1,321 @@
+{
+  "name": "Ecommerce",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "zh-CN",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "销售明细",
+        "columns": [
+          {
+            "name": "订单编号",
+            "sourceColumn": "订单编号",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "销售月份",
+            "sourceColumn": "销售月份",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "销售品类",
+            "sourceColumn": "销售品类",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "订单类型",
+            "sourceColumn": "订单类型",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "净额",
+            "sourceColumn": "净额",
+            "dataType": "decimal",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00",
+            "isHidden": true
+          },
+          {
+            "name": "有正净额",
+            "sourceColumn": "有正净额",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "净销售额",
+            "expression": "SUM('销售明细'[净额])",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "有效订单量",
+            "expression": "CALCULATE(DISTINCTCOUNT('销售明细'[订单编号]), '销售明细'[有正净额] = 1)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "客单价",
+            "expression": "DIVIDE([净销售额], [有效订单量])",
+            "formatString": "#,##0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "销售明细",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = Json.Document(Binary.Decompress(Binary.FromText(\"xZ0/jm7JbcX38uLx4Nb/qlV4AYL2IgVyJmdS4sCGDCgcyMkkBrwaPUmzC18ZBnzP6UfOIb/udked/FB1WSySRbLq+8Uvvvzjdf+VL999qVcd//A///31v/756x//6f7nL7//09cf/vDTH3//9be/+/JdO99f35Vffve/TFeYtRMMjjOA+frDj1//4zdvmLIRmgD95Xd/+uu//fqn3/z2z//541t0eOhP//LjT//+r2+gd2B2QuZHYUoBqFzxgYqkECvB1AYaUaqyuvPEmUIDtQw0lHVtA5ilq15fC9AjzbGCNOqlzBFVopZvM3/71a9v5m8//OEb+lqr/l31wHfVpkyRhpOYUmC9Kq6Xtj/qVKDmMZrQJQaVqe7PYVpCiTQmMw5qQkuYiKZpz+uM5NDKe0Co2r5H6/v78UC3IsCGrrpJWlT699UeSVrenlAjjaFxii7AniYPCLG7NhOtLY3ZE1+4pCVLMDTO0eXR5vdr5FCKy4YUxqwE0wZ4qyHFMbQ9h2Q8UIs1Zl3AZKLhsSQI44ohBSNodmd6j82E/KaxR3Bf4TrNRKQ+d/qrAup+gFyXTtJGWYFFYFSLrFG7lhQk00CB8xkJJrAY9HU74TW2FimvOIO6vLXjCUp+JzbNzgQf24iraacNcH57Sp+EVmcn/NG5ErLLQeXbEMkBP+lkjqvH0AcaiaYnBQ2oD0dzKPRJElRRH46mDySHRER5zrcZlB341XIZe9aJnURmIFOVudE48SxE0TJSxEh7D9anXAEPh9mOUlwXR8YSzvmlJFZLY1AiWtIIT06ldF0kB6coLXRJMPRZcY9dihZD9vKM97NUPDVaqmGa6ZtwoEhOq8DRjlHlOFLEnFaGwf0hQrgfazycVhmanZSlWx4jqXmNn2BEBp1UaYZR99bVyjZ50tYYdGyUbJL8e2maq94ISWmmmWBo12oQzY6SOJJN6dK6otL1QJ6uH4fUZhgpNiDpnqNQo9DyjcDRFMeMkOgZh2TdackpvxKZaIA870VKBzNc/qFZxR1n0PmPgJqRsgTIkh/071XFh4WYUt4Pz6sqhCZ5SoqJRi+R6xKZOp/p+KIlyFDqM5FgFCGKkxOpuDKNI4qTjilTiiYxUsswS8oooCqshCqsjEcXoe1BAWO2EmubYuK1zrKkJgpaW63xAg3Kjlcsyo6cSMa7oRntoKSgFPVqDE3O0AsnnVq2Vr2EccSMIO6rTEawHOnsiK7+xHsoipUP9Oy/mKXb7wAtRQroM460D0lyEoN9SZVye8pA9WoKc4v74aPrpeVscXLx4nC9JGm3BLOQMTwn7VZgtA41WqGi9Q0gE+lhgpCyFslEtr1gvPiR7gOZhbIw2p4omXA+h0HXWYuWih7AGDbfyaiIDIbVtWSruiESXXStgWx5RzJRWmRI2vpa1hEXjfJ6ktOtWifdeJ1J2EyNqQ3sRJWMZkXPoUHY3FKrURvz1qihLwzoe4sHOpUa3ZTQTWRwcZtWmsBtkUk91h5Ie2Ghq1LWUhJGj0eKOSZ7OmRSGy3RTVAj6VGaorbQNFz8ZFnTOdE64tnparWcOWcpkYGqQ820qSUhSS9mgqHFFSGaXSKOGZKJxt0xNV3YcQbX1UpDOifKOhMGfWYTziGSQqwpum680vR/Uqy2F8ZD3/U4TNQvZtaA+mcegXQV9+5Vu8LQPYUTH+cRInjjULe4BI0KvewoBL9sBZ+VJx+FOWeeeEi4Hg7E+zgYaEir1VGKI/1dEZKbsfHrDAU+2PxN0AvjKVmFa0rLRjr5SMg7H0btcGsps8P7FRoz4CLHOsrk6CIHQa7UV3sOtyXThkeZa0t6T+2lEoN6X0oNDyQy1Cx1wosrMlRKTEF1SrPDpovri6Lj1OMyFAhdVumSK8EvGlUZiGqJQ/KNVLqVBpqvM5l1XUVaI6rIrAwUsA89TVLB6Uj2nDLLmj1PMJRHlMIStEY1EWhV2oe652ZSCsNTTFOWiXK3GkQZMHEkEmB814sMJcAyjOSrOVNUsxox4uGmyGDzZp2SLOhgZQzkngA1Bie3DB33jtvL2O7e5FKMEU15uVArGnVzDmtIEGY3lhFHeBUkkcFxjLA3wGjSlhjSBPd84qXiVkLBM8x2PYbT0Vi3pLG4bXfPymMbRsJLLe2A9PFWcQiliRqxmbcpNYaq1acEpoikcWbx9OQEVq6nSRTlkczOTDBk3460tVGVj+bq4EJEPcbpxUmqNkoHSl8kQnjkaVfTVwqj73ZpYqcvW/p4/Xw+iZWzdhkZKs8LMiR12baCRlmyB40OGUa8uw+OJIUQ4DxFBgPrViQFIYUkSHoxpJX4Zm7FODy6n1SNpIerDxqESY8kFPAPuEci5EGySQuWYHC9EmfjVt3ctLvzq2s0vLREqxmjUY2TnrveVg6O5DiXA2mKb1VZ3G2pQSi8FnBIqMLNKIe5Yheh7UHKsaBZp39XFkYmzgmGRIalICkfDtQlNWqvM1osVD3I0vE7UnucAFrvCoWesUu6gJuJSoGaGKYiBtrqXTon00Dxw4zIoOCGkZv2dE5jSBdG2rVRESESHI+EhxuSLSKJDH2KeN4NoXhtveVrvm1IxyEKjjUIMgFtJpzPNPLHrmucmjfYcYY+KBDMoGeMkLRcU4tltgdJNnFJrgFNiJYMJSYQX6A1WG5Sw7nrzKSS7W6Uf9VkKDE0TiZYXQkfsTNHpx2wwKjzO5H0Zsj4LjpPb22legJCA6AxnQaS4k6MVXc87S0yqHtWx4an4xpDgkuEtycRnlCSVepuECHKkkQSrOT207nZEEluhFK0L6CSkmgMKvAxNoqXXzjxOlSzmhbeliSfiyYZXAxMupYQrtcCKJ7OEZmRYLAy28WU8z4JCF+P6ul0c7+kBW4JBh1Pv6SWILy600u8uN1LQic0JjMOng261dDsKlKJZ1ZEhpSvSK4Hox4VyoxU97M5s1ctrYfCqzW+tDVdZ+pVS9G17UDSJrS6IB1r3qvUgNteZ7Rj89Np9JatBoRIWq1I/raUC7YydYcq7SO9Bez0wZlKIkWr1gOtEyQYvyvLm6iWYsT91gNHfhotHvz3HmidwFQSo1Ls0N2WUffjtGI8fJzVSuz5ihHYBQsObH2ko+zuZ/ScJtw+JNNH8aXV+edtII0hFz/i6QaRoS/ScobEJILfFJOJfWfAOpIyTSmewHNp17J42OrbE2k8kaHltfJwTqa2ay2AKLolWRlkdiIu34lyCEPaQFLEh8LWGBR2pFcQDdiWdgcaaS1lRV+ltYChST+BqAH91YlnxTsllCKjfQpJduZothAOsWLHHyr+CYREqFxqyuYJjSu76Ewqiz6u+K4el2RDaZy4JRiXdCujeYxSMhlXvHzPjGKqh9bfRzKIX4ce1hUib03Fu4kbmEQPzKC0i2JwmZGyDUPr7UNpV6Mv0tMELRWC0q7GDnIuoI0q1Ziw0XNYzW+uEIwkuLeFqrSqpAo1vh+uRw6kvbWO7i3uhqh2uboFxqMb/wdI6SryZzGPB3cchn4vrEriw9+EmfnliqDYg8mo9PrBQUZ6BKs8PK4jE3rj/wrLvmhrjA8P0xpLd7NXzS5XeRwPVDUUGXpbVWJobk3/LLxWQgscIbVtiTcIR8nKvz46g34WxUs3M25A6q4KQ1esIqZ0p0mY58H10y72ahBfsYpv63oCeknLfeIWXGToss78ErVwrUiWB7t8ylTmVhIMtnSUk5ibxGC1/hFEyeNoTGYcbsof8UXtcfveyAVJIUOb0kaibkPJHFErZdyEtTmkcaA/ZCY0LsOsoggbf8ymrcQW0hhqxpECJeqlYEoRd78SFl+E0OL3SxI4dm310pVPopYIiaE6djwy7W0qUsCkYZd2BJWbpIMYzo20W3oLpC9pcpSolbQbhX20yeFAOSihChpD2ZMrLrrxuBkpm3uGpMRT1U7ylG2Ih7mjGbvIS1Y1w5Y4RcfRDF1wE8WtJgYyPL+XAGdIT4APy6JQzgoO1aNpJ3FUiWaokZsi7O7pjuRIqBE9eIk1kYEakAhh4Xt0Y8t7OUmNwbSfZf1dRjOwODdjw3v7UGNI1fvRNeKkSTzLjWGEOZ4UH40i3gqDzo7APuYpGsdAr5dOhXAFhpG7c4UhMbT5x1FmhzqlMRhjjxmwMvAE5phGhOlm1a1zjSfAaWiTcwwQGRpHcj8zwbAQpLQFqZ4I0UgJfZ1b14iTJmkLW2k+zycs7QAG+8o6h3prvIzawusMLbEG4cvBYzVd6Bj/RMiDUpS8MZm0lTG41nHei2RWvMAylhShZRiSws5HddvNv3srvaVgfHmMJPmdsLoppivfg4eLPb7NeFXtLZ0QiNlx5iS8IuXLJat0UAYBDYqQJ01iF/U4M4CSdCJowSPeScTzGoPpNoZC3ydpGZ3JTzxxKzJ43p1XwFLhRU5GpWOoCEGEOK/4nhMZtPjTKlJ5ISJDxkj7eTNmXpI/ghhqFul0R0y8MD6p6qZbnldILUpJMHgbfZaREKK0gduJM4W+KB5ZT6sLxGWkGAN/7EWEyLpUt5nA8yiTCpLaXqzS8pJJsrLAXrTLkJROm01L0Dx/Kma2eHAnMmhkW/s246S1Z5NMHxrmFj/nigwZ82a4Q3cLdilRT7ogQqiqVh3cW1erDu7PLgX1b0OkDbjbrYysZ4tSjLSy68QZMl9WqyJNbiGU8GVDM3bVg7SB4u0xIoNLpGVSP4shyzAkP4tC0FKoE5nMztMgPJ7MmdhFGoOGeMbPW3MmwqeZiI+nlFMnwWlJRjLdlI2TJGfl4bxNpDGZcYjJWB8RIskldEFjyI8v6Sz8HlAkS4iZgbkTNsVqW/Zsl5aD4++SknAMBdIkeAK0GrtcHTyZ3ZuDtCIBQZLcMU45GbGfeOr9Axk0Yiee4p/HaADylSET4Z34kXtZ/XqeLqwrngMWGRTDshquHOckMhhFLS3vRQNJylCQiUdry8p7OQfgVeK7dZXEbl0lkW9YJd5lwIy0QhpDqlDjjmzVxIbQGNp51TjKuuKuCZe5aroIssQc1H53SNpOVsvj6wxaVq1NErMOK9PzuJp7Qc2r7S5KlOn1tVfIwKUs0iytUxP3mX9Z1Z1otiNl9UAhij7RuoXqqafWpZhhUDsT3ZCrG17FOSWJzPIYbW5a2AgZ9tUTbl9kLjAgPeO9RjxbvobkVHBXiUk+NNdW76PXgLZGev8OLfLG+zVrSq3qqHwzv99nwHhDUWlZvYaeU9IYrPQs64KXZyo0hpTXv93ui9Hoj3cdp9amSBKUlAozc2tJsQBD0lUq3JYaQ0GHBmH/36K8ofK8JDOSn0rkJ9fKRMnWvSjPcibaBJfWJphhaG6JvMPaWgV+JxjYRYkHC9ZO9LYuavMTIVSFiB3agWPTSZM8qGT8Ki2bph/owcXM5nl27K+TbSANkSjNE289FRlsJVknETxpDLkDK5nqBdIasxIMeVJKpqYgydgcqZiGllBjcEtpDDZkrZO9KLUjT6rUswANBJB9ISr5cLw/vK94E/QWc7LIaGXTHWcGjiMdszAkvh5Re7f9F74VpTH4ANMjkuk/pxfHI5W+c5FBfSgPJfrZKdLzSI/0nSMRfB7pkSHz5kiQNBD0qpWHHexftPC7PsoIDoPRRq1FFyA+UtR6Yrg+FAGil6tD0gx6/Wdp08OfEn/UrVW9bQ/rqe6sdh1d6vQbvTX+WQxFfuTvkYaUV7mtpYiRflQsoIj0Y0ZNmiI9FTKzIgmhjX6spMSl2ctISqaXrZPdI6WHRzSGns9oVYHwPYKeMT0MGfuU36u/AmrS4WXjKX0ZP1u/lUmOl5ndPok5ykrhwzJHc8y4s07WoubJQYZAul1XLoXB60glMEMMskdr8eHakeT/SQw9VSHpID3ykXBhYxRlIHpdQdrxKGwttnEZSQhbcskrwdB9uy2FUNiYSCGUYiVEhjqbRIiupWk6RxfgJOXGBq8MUyXjj81nGoPjtEB4RvePQihdV0l8XZdOuikGbOvs2rnuxBm6ajckn0G3zDSImvimdJahfn7pRMLd4tJGZEiyr9gFuhKH4rkldcCLqBpDKiQeXTANXuLWkhlly68aVwaRoXGknAA1XEg+nZLYQ5tcgsH07dBOeTsB4Q2pNWf8i0QGlmjFw3iRISmkoEdXvjy7xMFEZPBXeNeJR+AisxJMoTR3JOmCyW7p7IPndoaUzbQvLQilMkHcNW/NRBJjnBKc6vMuxkJ5JQxKAUnXJxnSJme4S6eguK28j1Pn20VLtML3+Klqr0a9qxE5eDKvXRHfSDAY3u3q5hOdJqxd3fyeU9vezYgOvZLpbkaI4ylUMw5PXvFNy9TRONIOwTgvCS1d6Jj+3d2I3NzxekDtsa5rnWo82XcjIvUMQO/SZ22EDLvObSNQM7aiMU8Dh3E+cWeXgyTLTptqSMLDoGIPTXGxPk2Qq0hU5h9LmiQ64WEc3j31m26+3bNoEfK8Fym5/5Jh0HDMhBUVGRpI28pooTSIopMpRRo8kgS1Dco7015yJdZXY9BErYy1WUMZCOtZewWcF8VQKy9G49zkft6WTD1O0a8hu19nFbe8ZduSFSbTvQPRHs8xgFLksdOLFyFpvkcKd0g+IrSfTZ77SMkTjFo0Bl+O3sftpPDkGCFZji+g0oGkJBg6xFDDkt5qwKR07k4xUgxDOmJUZMgIVdBFicFE8Lmk8xgcUM8lhfcDGbdfzol1ziUZu4mMkSTyYvxjJXycdILIbMhGnUuKT6GbV2R4cTWNgA11SjYqDZHYLnBKthswRJ40idbtlIhhhNRJDM2Pim74lPT2K/H4JMfgNpd2n99m5gtE2k80RS2cbPtlqMYrbSKDwe4JpTZRkWv8jHJqvER+qqZMOLdAxgHVvSZOh6cGDjf9/4HEhWtaMhAVpSUaSFWIRsIoUIpINAaNR0sYHI3BRNux2vC9cKkZZQp/IMnd406JJHnJHXWptkFz1CAKmKzmO0+CVsO/t7w94k/gYvDREsQoCzGpDOs1jIsg3uWlY/UHkiwSDK3uiCfxRYaMxIjnJY/VveiF3RqDmpfJkasQ2teRTukwqn1YNpdzQpnunSZxzMQpVWMwdX2sfLdTNRQZmpyUd0Wdn0a7krchNQZrLme6reLeOq2AB+ppEn5N7ayE+UgxidyFxpAlWFLCg6z1StgA64aVP1DisKUxNLl4H/PZ8bLJ2Yl669mSK6FkjAahz9qGnXClIOUoSelEaHuQFJdtySLxQAFvhRZpp21ZOksfIsmVn0Buh9F4lj7HSIv+PNOVy28RtFfhJiO3Tp/hxo3ixymx2w1pFnvjJLX+8OebIjJEI8X3tgpBEJCFIvsUSemQvOC7rIuw7lrFuy1vRiqtz/Myo2ls/SwIeiBuKJ5Pu6FIswDqhJhuxfFq8pARI8H2xlBIXt9o2jS+QGYd1BtUsv5i1ne8zIQjdJVhHZNMNzw3d0PxwOeGpC0AXVFvICWkVaE2wCK0cKbsZpJnxJsMBEdEho/bSUZKD6PWtnhRSYZQbUUIXhMtl5awxW/qiZ34cQyJoQcybQ33cARFX9ZdN+gUqN+gwhnwZjL6MeJVxzeQkP26GSk2othSTBOjdx3SJkbZaQx9UbhNWWYumFy2t/kmk80VNymlSDA2FztztwdF4pIZ2F8nTfKg2Z6FN6ikMFNKidX9PGVqDG4A6161azxWuPnsZsIdl28Y4SqkyqACx1PE5WfeuvMicuuGuRvnrcB2QVuwMrGodq22nuuR9SzX1pQJwxsRQg3MQVIOYb7OJNRJY8brTLh2cDPxBtVyZVOqMZJitnRK9UYzGUQRqomRaP9b7zt6eniko2uGoXDNeoDLU6oTfqlFZcDBlSubI3qFzGZrQiQqcNG6u0F/+TVUJaAvYqp9I5Q4vDFkfNHzVZWbCb8YcDPhYnsp1psqrzOYSip+t7OnS2L2GxRCyxXTZ0kMf1Y841JKPONSrH5h+8ETmUmMg3pnvWlAZy2Ym9UtTMdpuO1UH0Z9aI5AZejd2IcqeBA+/vp4JWBonkBloFbeHneSx9ud5N0baHMlvosg6UGttjUJgtj71cMS7I8UtaoT/ZEC/lkJ9jQJjWS97fi3PZpj5eVSIZT8lJYLf4yGoYAYZ3wj96VtZHzNsgWmiDc0BskxsM0GCUZ621Jj8I23K2GmZknIcT5KW472Qh/QrDP+RY/kuGoP55DmhvfBRQjfMMwweytCoJ/ouCRbMRIM/fRXkdwP/bxrwqGuKomheYz0xlvDyekm6ZNI/mXNkx20V2UV5icx/KSftFHoF94k308/oYaTk7RKY/DRrnqFv2eTxdQe+tIYnNsIy0BkaG4aA+O0Eh9HY/iBrqksEDFoXgLbNoTyS1goRms/4a9j7h43n7sfRSb0ZJTEoDBm/AizM0cKhrSBpA+i94MSgluSAtKrJgnTurdkJmmghOA0hh6aQPPl76hCbxJopuI53ilSyExt8CXuZ06JR7KnBk4efLM5fgxOMS3uPk+TjtvUqN8l/0nXmnriiz6OwesKXVIIlBzZY+0yciTX09PkeS8yEM6iykdIukMwJdOLx7+zLmUB6Rrwitves+NJwXMCSSa6BhxBT3pQslePmp68g048ohGZSpcj0Ckpz4uXq0Q8GTWASwEeJLZvKBBQUlt02J2VS4uWqeMznJLIMeQqFP9yQ+GNmWNGURhu55OSdGMuBxJH0k5BHXpdNIjkkLTzb0hJ9aYWJ6NKiBD1DT/uvsrCyDBxr3Az4djmZsJRfLmOFqy1ih0r8VLFDaE2KAF8KZd0doQXKG4oq7ExEsui8UUuJZzIkBloayrVWC+vQK4xjQq9KcgQHVWHnzHdDYVrFDdjGGe3CUSD0KIXyp+JIxnnDKeL+fnzvuo54w0kZOpuxnDvXuuDxmBLQjMM0rszkqZSb08zQgJPCM0ISb0WPRWi2Un6Az+gVZ4/2yyH2aUZsbnTSl2aZP4zDO4IK/3gWhMNwkaYrilDx4EMs+VpkMhAeFisiNcdSApucB91wx+540gML5FkTHCJhnG+cM3wyCjQQB+mNw6HSPi9ght1D67uoEZZ17UvI7ECU1uB6kGB75puG8d7kRj5TSOx6l1mLVMz8KiZjzeZ5DDOar7xF8DI+/qzc2NntwvYStCx9sOWEyH0XCu9TyPkSZMsmEwcoEHYDV9WvIXvhkZaJoar8dzGymjlMnIQntHaieOSxtBK7czyitD2IC2G2NIi4Qbb8QS9CtEiGdkOT4Os/izvhLUTXi/DHMlTotIdKQTFBfLrtp4FPInY9RhVW0/iGkMO1SpLuAp+3OKXZ79OZoXD7QmlXvGDyecx2Z7ZN6hSyFCZAYyUWiKRZ5iEIa9WA7yTthAZErYUNmI8IELoZeolHexGgsGNWy8p1U1r5JbdnM0eIv8eb44HavQBuIpR4q5AZHigeD6rloyq56DE0UWFUG+LFCSiHMQ2UVBbLdNN42hJa6xtMaWN5EbzTvGDSSUZLzK072s821StbLdzYa1aHexO2MKMZPxq4MyMIm8JG6ExtKGaUVt1N9R7QMrvKN2Qtj1wH34kRN+UsWFWTt5Lh9SW8TTW9TFPi1KMtLQNGben0kubVEpkRyJTyk3rD2iFyEJo9hxSrV5xz1B9HINnsqql32eCITXO5PmrdW/FC781BjXK6rlxmYBCkC5FUHzyqY7sJYkbDTiyniZp0EjOnj5VS9qjQZrx/IfI0GdJjgafJhAh2gJUUJBCI2KUnJPIkBSMzgbXEFi3ObyBlpT6wDpuXYlIXmNoctqyohSs+ynu5MLXRm5GcgoDDsRLC1NQT3ciO2VduHElt407eWyGdhzaGK5Rbl3yjRrDnyTt8UGzk1pJ+JOksBVtqnZjmphMpOt3vHsOKkKWDsp+jHtOnkTegZE2/NH62jCtoEG0e7XUPHqME68IiQy2RtYjlZHQ7mkMTS5RvKwnHVWlyaZVAiCX065sVT1EYgjHqLJyLZOnb9bDG97SNcqfK4esJqbCkYmXQUVmIBOPrEQGU3ytxO2fyKCwMylpEcL+Zn5fSvLAjW4WBbZUhDxISiH3fJ2J9xLnmPj9k2al9T09rwn100oB43VGskMtwdD3JPQgxUh+lBijjdiL6hmSFM5qRKcIBB5Mby3bedhaoJUjT2J+qUUe2SIyYpjSJOaImnX90V3G+L0FkRmJccg/tvCrHTnGupvpRj09HQhqFQK0OVpjPH1W2q+mk/RNa11HfbIedPG+bUgdsSvBkG3UIKzUNes+rXMMVBmQ3JBu4mUYknagPoX6MEZibaWMDK9TwlmO+N0ekUHFizT5o/hm/sxoPV/kHW6tt8o8D6J16mMKn6GIRKTMW6E5JtJoDAXM59SCMJyjmJtPMLj/E+n8trQ2VdyRWt87TS5hLpZhLpwnT95AkuWMv4V1M5Hq5vuhkkfFr0vcBBAZCpx24hIRP7usfZGhTO4RxerP98ymxnQoqzWtqR+/SGucJzumZcxRgY52xR+/KNJuTwr7CprQjKNFGKiCfge9/WTVG1K529usJyRck2u13TvK2694JN21R+1agkGZ90jO/LwXGT9qdUqBB/SXUSUI7Ymsdr+kwBXvEPZEtrmX9B3AEEqvmj/i8vk0jd77fQxFXlF/mOIpqvMNdQWCx8HmY63lgeYjo+dIAyqe12xdlwa+lBZD8SHxHliD/ixoXvNxZHZFk4Dw9XbSE/PlCBhoBmQCTxyGSFqIKWkY9NNe60JdFoLhm8GBpP0mQvhrDCIEhahrFWnF8AXtj2NAm9Y8+vLC6sbI55i7LGWJ8THJrVkRlPx+9AYH55gnH+kEdeX2PopE6CHgiK16koeUWLkCcp0aV8gzi7Jm9VoAZU3VeWQTgoafUenx4X0pXwcv/Z8jSYRe9hUh/FHOcuXEWK5WJfVIMPSmn8TQL9B+GENvB0qbGA8I185GcKVUyQDQM19ho1FK0zwlPmLQ4wIsXbLxJcHQOAnBiQy+IDWWIjl63UOD+CGkxCetcCB5m3dpHHzK70iqQM9MaFBmIOz1K3HDJTLYh1ikTUT3hBMbr5aEFaoUXemGP0TSlZAISle1Hy9KyqsmMnh3QINwqVtLrEALx+GldimY4GuEEkQvDPSWXuUhBY4owZn5sCUtFV08KJJOICOdUHGlTiTKxH6aa4en2Er4PKwymLouUgRMvQU5KHC0ohbLAEkV6BrQesjs3OgMK4nIUO+pBlGaXYu8sUbUpX1MDTx52dMxMLDgERK32owb+zY1+VM5OjJFj5SswQocMU6apKrWjqeX30DS123JPtLk4qeg9rgZIytHJN1CNZyjiG8lGCpQFdR5qSLLkFTysYJZr9TeKZhVavrdDyu9wlmEXBAnhlCMZXsxCj/eN1YjQHJXrSZSQr3WxLL5jtPr+upVWnEeb0oQlgZFiGRoHM796cVLe28gw95gT0a3Et7u9JrhU7xibJPUAi/X9KbZmpaBUHhWysqXg5tEduu+TdKlmWD4w4xww+uq6M3IkTkdJr0ZzsQz8RpDDigFdTeA8mx8D5zEiJQUcXqM1H6gMdgO2PtQlhivJ3Q/PHcVvktOi5RXhHBXds2k4UjDCCSdHtEcY7hUcvjPYtUNaS6VvkiyaKh9I2GVxOwzTc5IXrl7eKQW1ojcPVM2jaOIZ8o0Bjfu1HziBmWYGfemQfg7N31KGoSJv06Fac1lT80Y4ScZuurq3dSiMYKMwMqd3WcxCa+7pJP2SjDUS+dnLWhnPH9FsS/N4tFw2s5Ab2ElgT2hr0DchyHBknYHvsshQvxdIz3HzNloJSJGP1nkXDfpSzLqGIBYqSJvoT+OQUlsN8b0JLEDB2eKyLaRn3WFGNAqLEuEUDriW30SbrSwZ1qmgdQMkZl49QSsZE+TtPgnk6U5iQPNxzHkpU+8Xt6PZlnR1IlQzYxEkBQQoCk5UqYavmhY3bCOmRMZmNu44nmjcUnFv1I8SCkLDKvp1lFUkcFVHZehCjQ5WiLDBNqNkTcjpX4qDaRFyARJxzl803gUo5vIOTGNTPFhlGy4xqS0MfzysWeUR0nkikUIE6vDKiE4fc435PZie85/ZMoPDAV+PI9RTSFr2p2OahgcT1FSTLyNadSEElNRJbTUktVBS1UDERdLPnuICJHnvchEuWU0afPMBEMbLgdJajxge2olGswsjTYyspvK7DDNPbTyB+4YjUHdtVr4yAPC3KxuPNc/ixCKrkvV35lgMKM5eiK9PbqUtyExRAIBJLWcCE1R0j1UiW7cffSCIv8+oWcCtVIJhQFDUibMYQ2r7uEGHCOd3BjD6Ln05KgxWCodYygQujuNwb69MRJGSWNIcvH2qGG137r2xbq39Q4Q6dGUXBSeVcUyC81uJAaSGHzYeFjFD392maOdBpGrnppjg9ktSYdooBW/6SZD24OUosmw7oR5W1ZjcPtpjeykQlpVAd17pjQwtNIAfVGiW2AsyZvNBIOF0bG1zAVIYWcyF1qKviQYtEGZi4gMKf2tY2sKRFLIGLtIEh/LDWMnmhPM1zHcZNuRkqi4NY6REPVsq8bwF0m3klaC4YE0LcdF0hLq+AjfOJImoYU42WrQ0NL3JcGQRmg2DALyecX7VeaViNjmFahtHiTjpaOZeKTjhuKucFJyXTGz07qZ5TLxe7oig+OURO5nlkT4NUtAIfBUN0vgQIi6RPcC9FaUWRILrb09Qt+WYbIn/xDJi/ACmkh/Tq12gJZ+WlcXvHPirIkz39TS6ygH7c4CWWzxokPb8ZHoB4ZnJB9/cLzsBSbzAS/PCIsJaxSJCO3MSARp5pGmJ2VDSQ4Sg2dnfsFMU8LMPYmpZe6nxwRMm5byR4PdEn2hs0mHVJZ6vGGTGemLery6LjIYvYsQHnymmL3HL9IOtjhOPCE3rbS9F3FZj8q448TzIvx0oLSTrCS/G6RpSX7a59ZDg05eZI54/+3UrjbwFyW62ecwLJdTAxMZnp10MqV4Rbt6QbOLRG8FShAhFnMqU6sQ4FTFqgLu+Cn1mBWaXaICKUJ1w2kic3vDfOLStcviRQwayVBDT6PegQmEiVo9YiYYVqR4DWNGXqvsHqn0980Vb9uc2nMQ0K0xEyUJkcHLyDNxF0NkcGk1hj4o43O0Ggv5HA0iV6BVZnBbrIT70Bg6NGjVHBaDlj1FQ74zx/6dOHFpDMVHW0rD4yZPlHNmojIzM5UZEaKFjVzMQNu/peYYkl/i0ug8iWhFY2hnWI+uvgNE7kyDaGdYt0S8Svm0akCe49SeiX8HRguK6IOkAAdrxPMk4pQTP93xS+ZSdnSJhZyKIyVMHkPKll1a3YcHSiSm1pUweuuKN2ItrfJDjJT1QcYqyLgfVOL+T2RI3JHKT0cy8RDMEl9Dxdz3KpJOkDQ+jEGDbD6+750EV4mnD0UGQuRVjfOIkzhbNZ6mFJniDiTtJq0eNBMMK13mEatlvUflxO8igxHbqvHs5qqRy0L96TqXVTbxxK4xGEgtq2ziCsN6rNfVvhyUcWnpugmT0g6xai3elhdrLfRZ2Up3iDy40omHplYPXFrrafKkSazIL+vCBk20jmeiZmk3NnCH9kQCZVH9RlyCFJRw4SkmXvVZPRE9Zq52rMSLVkt70Yq284j0AOGuDKEox/x9kpV4TUtkSONHwH6jFdBKSDxcJgodUh6GNpj1c3X+9FJQ4uCUeCZsTSne/SwG9TVzT2ZpFS1U8kzpbM1IHx9OUdtT51l0W1opjIWRTVOu6XZP0UpjYiaCkl2cxqZ00mFrZraXX+T6dhX4l/8N\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Rows = Table.FromRows(Data, {\"订单编号\", \"销售月份\", \"销售品类\", \"订单类型\", \"净额\", \"有正净额\"}),",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"订单编号\", type text}, {\"销售月份\", type text}, {\"销售品类\", type text}, {\"订单类型\", type text}, {\"净额\", Currency.Type}, {\"有正净额\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "首购队列",
+        "columns": [
+          {
+            "name": "用户编号",
+            "sourceColumn": "用户编号",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "首购月份",
+            "sourceColumn": "首购月份",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "首购品类",
+            "sourceColumn": "首购品类",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "观察期完整",
+            "sourceColumn": "观察期完整",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "已复购",
+            "sourceColumn": "已复购",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "首购用户",
+            "expression": "COUNTROWS('首购队列')",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "符合观察条件",
+            "expression": "SUM('首购队列'[观察期完整])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "30 天内复购人数",
+            "expression": "COALESCE(SUM('首购队列'[已复购]), 0)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "30 天复购率",
+            "expression": "DIVIDE([30 天内复购人数], [符合观察条件])",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "首购队列",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = Json.Document(Binary.Decompress(Binary.FromText(\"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\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Rows = Table.FromRows(Data, {\"用户编号\", \"首购月份\", \"首购品类\", \"观察期完整\", \"已复购\"}),",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"用户编号\", type text}, {\"首购月份\", type text}, {\"首购品类\", type text}, {\"观察期完整\", Int64.Type}, {\"已复购\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "销售拆解",
+        "columns": [
+          {
+            "name": "对比月份",
+            "sourceColumn": "对比月份",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "净销售额环比变动",
+            "sourceColumn": "净销售额环比变动",
+            "dataType": "decimal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "订单量影响",
+            "sourceColumn": "订单量影响",
+            "dataType": "decimal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "客单价影响",
+            "sourceColumn": "客单价影响",
+            "dataType": "decimal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "销售拆解",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = Json.Document(Binary.Decompress(Binary.FromText(\"Rc27DUQhDETRXojNyH/sWp7ov42FYEU2wdGd7xvKGpN1kHsWNCiiFJI0RcTQsumP7CDWvsitGSo0LRmdz/ggkZYEkzc7vGixCEKfiXHipoUV9zVRTTNWB9KfykFn1C0JWyuyqKsNpnv/AA==\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Rows = Table.FromRows(Data, {\"对比月份\", \"净销售额环比变动\", \"订单量影响\", \"客单价影响\"}),",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"对比月份\", type text}, {\"净销售额环比变动\", Currency.Type}, {\"订单量影响\", Currency.Type}, {\"客单价影响\", Currency.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "品类拆解",
+        "columns": [
+          {
+            "name": "品类对比月份",
+            "sourceColumn": "品类对比月份",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "品类",
+            "sourceColumn": "品类",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "品类环比变动",
+            "sourceColumn": "品类环比变动",
+            "dataType": "decimal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "品类拆解",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = Json.Document(Binary.Decompress(Binary.FromText(\"ZZE7DsIwEETv4tq21rtef84S5TAUoYOOigIkJEoETRokTkOIcgsQUiJvXD/P7My4aRQCsgFUWg23fnh0SiPHaKHVJRtf++G6VTozWGTJPof7eN5M3e797JVmX4mnYz9dTkpT9iWiAiF6tpEllMbJJ3GaisgBYO08JyZiIfOFLMYEdsVWbTDnSj5bG05uLZ8L/RgKIRdCdJAquEwBTrhyFcq4RHItLkoZCg4FDeXnAlEQt0Plj+TrJ3N272vzpTQm+s/VfgE=\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Rows = Table.FromRows(Data, {\"品类对比月份\", \"品类\", \"品类环比变动\"}),",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"品类对比月份\", type text}, {\"品类\", type text}, {\"品类环比变动\", Currency.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "订单类型拆解",
+        "columns": [
+          {
+            "name": "订单类型对比月份",
+            "sourceColumn": "订单类型对比月份",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "订单类型",
+            "sourceColumn": "订单类型",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "订单类型环比变动",
+            "sourceColumn": "订单类型环比变动",
+            "dataType": "decimal",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.00"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "订单类型拆解",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = Json.Document(Binary.Decompress(Binary.FromText(\"Zc+9EcIwDIbhXVw7Plm/9iy57AIDUJIBUlDmWCpc2AJCQ3Tq33v0aRwTAsoAmHJ6zc9tXd6PebvdUx4q1FZMpnxu9sv12+zr8muEmxX4FxQUBOsFxSceqV3gjHBAVIwdwnEJcXVjJT6EBC00nunNTdGAVDVWt0UDQkL9uDN9AA==\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Rows = Table.FromRows(Data, {\"订单类型对比月份\", \"订单类型\", \"订单类型环比变动\"}),",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"订单类型对比月份\", type text}, {\"订单类型\", type text}, {\"订单类型环比变动\", Currency.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "category_month",
+        "fromTable": "品类拆解",
+        "fromColumn": "品类对比月份",
+        "toTable": "销售拆解",
+        "toColumn": "对比月份"
+      },
+      {
+        "name": "buyer_month",
+        "fromTable": "订单类型拆解",
+        "fromColumn": "订单类型对比月份",
+        "toTable": "销售拆解",
+        "toColumn": "对比月份"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"销售明细\", \"首购队列\", \"销售拆解\", \"品类拆解\", \"订单类型拆解\"]"
+      }
+    ]
+  }
+}

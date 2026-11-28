@@ -1,0 +1,152 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "52bb739f1b81c1e87ef3",
+  "position": {
+    "x": 25,
+    "y": 190,
+    "z": 400,
+    "width": 1230,
+    "height": 220,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "销售拆解"
+                    }
+                  },
+                  "Property": "对比月份"
+                }
+              },
+              "queryRef": "销售拆解.对比月份",
+              "nativeQueryRef": "对比月份"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "销售拆解"
+                        }
+                      },
+                      "Property": "净销售额环比变动"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(销售拆解.净销售额环比变动)",
+              "nativeQueryRef": "净销售额环比变动"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "销售拆解"
+                        }
+                      },
+                      "Property": "订单量影响"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(销售拆解.订单量影响)",
+              "nativeQueryRef": "订单量影响"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "销售拆解"
+                        }
+                      },
+                      "Property": "客单价影响"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(销售拆解.客单价影响)",
+              "nativeQueryRef": "客单价影响"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "销售拆解"
+                  }
+                },
+                "Property": "对比月份"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'按月份查看环比变动'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#122844'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

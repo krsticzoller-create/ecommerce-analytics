@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "decb67aadde073afd832",
+  "displayName": "销售概览",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 760
+}
